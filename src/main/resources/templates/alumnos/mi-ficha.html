@@ -10,7 +10,7 @@
     <header th:replace="fragments/header :: header-nav"></header>
 
     <!-- Vista del usuario final (ALUMNO): la misma ficha que ve el administrador, pero solo lectura -->
-    <main class="container">
+    <main id="contenido" class="container">
         <!-- Mensaje flash: por ejemplo, después de cambiar la contraseña -->
         <p th:if="${mensajeExito}" class="mensaje exito" th:text="${mensajeExito}"></p>
         <div th:replace="~{alumnos/ficha :: datos}"></div>

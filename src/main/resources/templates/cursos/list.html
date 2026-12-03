@@ -9,7 +9,7 @@
 <body>
     <header th:replace="fragments/header :: header-nav"></header>
 
-    <main class="container">
+    <main id="contenido" class="container">
         <h1>Cursos</h1>
         <p class="subtitulo">
             <span th:text="${#lists.size(cursos)}">0</span>

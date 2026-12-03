@@ -9,7 +9,7 @@
 <body>
     <header th:replace="fragments/header :: header-nav"></header>
 
-    <main class="container">
+    <main id="contenido" class="container">
         <a class="volver" th:href="@{/alumnos/{id}(id=${alumno.idAlumno})}">&larr; Volver a la ficha del alumno</a>
 
         <h1 th:text="'Notas de ' + ${materia.nombre}">Notas de Matemática</h1>

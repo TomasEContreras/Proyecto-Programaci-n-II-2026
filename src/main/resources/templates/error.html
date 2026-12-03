@@ -12,7 +12,7 @@
 
     <!-- Esta misma plantilla la usan nuestros @ExceptionHandler y también Spring Boot para los errores
          que no controlamos (por ejemplo, una URL que no existe). -->
-    <main class="container">
+    <main id="contenido" class="container">
 
         <!-- Error 404: la señora diciendo el mensaje -->
         <div th:if="${status == 404}">

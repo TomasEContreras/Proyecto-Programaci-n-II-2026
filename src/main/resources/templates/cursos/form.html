@@ -9,7 +9,7 @@
 <body>
     <header th:replace="fragments/header :: header-nav"></header>
 
-    <main class="container">
+    <main id="contenido" class="container">
         <a class="volver" th:href="@{/cursos}">&larr; Volver al listado</a>
 
         <!-- Un solo formulario para alta y edición: si existe idCurso, es edición -->

@@ -15,7 +15,7 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
 <body>
     <header th:replace="fragments/header :: header-nav"></header>
 
-    <main class="container">
+    <main id="contenido" class="container">
         <h1>Materias</h1>
         <p class="subtitulo"><span th:text="${#lists.size(materias)}">0</span> materias registradas</p>
 

@@ -9,7 +9,7 @@
 <body>
     <header th:replace="fragments/header :: header-nav"></header>
 
-    <main class="container">
+    <main id="contenido" class="container">
         <a class="volver" th:href="@{/cursos}">&larr; Volver al listado</a>
 
         <h1 th:text="${curso.anio + '° ' + curso.division}">4° A</h1>

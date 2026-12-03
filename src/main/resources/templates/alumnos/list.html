@@ -9,7 +9,7 @@
 <body>
     <header th:replace="fragments/header :: header-nav"></header>
 
-    <main class="container">
+    <main id="contenido" class="container">
         <p th:if="${mensajeExito}" class="mensaje exito" th:text="${mensajeExito}"></p>
         <p th:if="${mensajeError}" class="mensaje error" th:text="${mensajeError}"></p>
         <p th:if="${mensajeInfo}" class="mensaje info" th:text="${mensajeInfo}"></p>
