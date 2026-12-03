@@ -2,7 +2,7 @@
 
 /* ===== Errores que no son 404: caja simple ===== */
 .error-box { text-align: center; }
-.error-codigo { font-size: 4rem; font-weight: bold; color: #1e3a5f; margin: 0; }
+.error-codigo { font-size: 4rem; font-weight: bold; color: var(--primario); margin: 0; }
 
 /* ===== Error 404: la señora con el mensaje, sobre una tarjeta amarilla ===== */
 .error-404 {

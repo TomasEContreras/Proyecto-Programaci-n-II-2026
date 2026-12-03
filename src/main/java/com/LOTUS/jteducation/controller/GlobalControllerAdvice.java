@@ -1,6 +1,7 @@
 package com.LOTUS.jteducation.controller;
 
 import com.LOTUS.jteducation.entity.Rol;
+import jakarta.servlet.http.HttpServletRequest;
 import java.security.Principal;
 import java.time.Year;
 import org.springframework.security.core.Authentication;
@@ -21,6 +22,12 @@ public class GlobalControllerAdvice {
     @ModelAttribute("emailUsuario")
     public String emailUsuario(Principal principal) {
         return principal == null ? null : principal.getName();
+    }
+
+    // Ruta de la página actual (sin el context path): el menú la usa para resaltar el link activo
+    @ModelAttribute("rutaActual")
+    public String rutaActual(HttpServletRequest request) {
+        return request.getRequestURI().substring(request.getContextPath().length());
     }
 
     // El header muestra los links de gestión solo al administrador

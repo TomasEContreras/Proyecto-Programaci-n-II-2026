@@ -1,219 +1,408 @@
+/* =====================================================================
+   JTEducation - estilos
+   Solo CSS propio: sin librerías ni JavaScript. Los colores y medidas
+   principales están en variables (:root), así que cambiar el aspecto
+   del sitio es cambiar unas pocas líneas.
+   ===================================================================== */
+
+/* ===== Variables ===== */
+:root {
+    --bg: #f3f6f4;
+    --superficie: #ffffff;
+    --borde: #dde5e0;
+    --texto: #1c2a23;
+    --suave: #56655d;
+
+    --primario: #1e6b45;
+    --primario-osc: #14502f;
+    --primario-claro: #e5f2ea;
+
+    --nav: #0e2a1d;
+    --nav-hover: #1a4030;
+    --nav-texto: #d3e6da;
+
+    --peligro: #b42318;
+    --peligro-osc: #8a1a11;
+    --exito: #18794e;
+
+    --radio: 12px;
+    --ancho-nav: 248px;
+    --sombra: 0 1px 2px rgba(14, 42, 29, .06), 0 4px 14px rgba(14, 42, 29, .06);
+}
+
 /* ===== Base ===== */
-* { box-sizing: border-box; }
+*, *::before, *::after { box-sizing: border-box; }
 
 body {
-    font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
-    background-color: #fff;
-    color: #444;
     margin: 0;
-    padding: 0 0 70px; /* espacio para que el footer fijo no tape el contenido */
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    line-height: 1.5;
+    color: var(--texto);
+    background-color: var(--bg);
 }
 
-h1 { font-family: 'Georgia', serif; font-size: 2.2rem; margin: 0 0 .3rem; color: #1e3a5f; }
-h2 { color: #1e3a5f; margin-top: 2rem; }
-.subtitulo { color: #777; margin-top: 0; }
-.vacio { color: #888; font-style: italic; }
+h1 { font-size: 1.75rem; line-height: 1.2; font-weight: 700; margin: 0 0 .25rem; color: var(--texto); }
+h2 { font-size: 1.15rem; font-weight: 700; margin: 2rem 0 .75rem; color: var(--texto); }
+a { color: var(--primario); }
+.subtitulo { color: var(--suave); margin-top: 0; }
+.vacio { color: var(--suave); font-style: italic; }
 
-/* ===== Header y navegación ===== */
-header {
-    background-color: #1e3a5f;
-    color: #fff;
-    padding: 1.2rem 1rem;
-    text-align: center;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+/* Foco visible para quien navega con teclado */
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible,
+select:focus-visible, .hamb-btn:focus-visible {
+    outline: 3px solid #f5b700;
+    outline-offset: 2px;
 }
 
-.logo {
-    text-decoration: none;
-    display: inline-block;
+/* Link para saltar el menú: aparece solo al enfocarlo con Tab */
+.saltar {
+    position: absolute; left: .75rem; top: -4rem; z-index: 100;
+    background: #fff; color: var(--texto); padding: .5rem 1rem; border-radius: 8px;
+    box-shadow: var(--sombra); font-weight: 600;
 }
-.logo-img {
-    height: 7.5rem;
-    width: auto;
-    vertical-align: middle;
-}
-
-nav ul { list-style-type: none; padding: 0; margin: 1rem 0 0; text-align: center; }
-nav li { display: inline-block; margin: .2rem 10px; }
-nav a {
-    color: #fff;
-    text-decoration: none;
-    font-weight: bold;
-    padding: 5px 10px;
-    border-radius: 5px;
-    transition: background-color .3s ease;
-}
-nav a:hover {     background-color: #2c5282; }
-
-/* ===== Contenedor ===== */
-.container {
-    max-width: 960px;
-    margin: 2rem auto;
-    padding: 30px;
-    background-color: #fff;
-    border-radius: 15px;
-    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
-}
-
-/* ===== Home: tarjetas de alumnos ===== */
-.alumnos-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 25px;
-    margin-top: 1.5rem;
-}
-
-.alumno-card {
-    display: block;
-    background-color: #fff;
-    border-radius: 10px;
-    padding: 20px;
-    text-align: center;
-    text-decoration: none;
-    color: inherit;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    transition: transform .3s ease, box-shadow .3s ease;
-}
-.alumno-card:hover { transform: translateY(-5px); box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15); }
-.alumno-card h3 { margin: 12px 0 4px; font-size: 1.2rem; color: #1e3a5f; }
-.alumno-card p { margin: 0; color: #666; }
-.alumno-card small { color: #999; }
-
-.avatar {
-    width: 64px; height: 64px;
-    margin: 0 auto;
-    border-radius: 50%;
-    background-color: #1e3a5f;
-    color: #fff;
-    font-size: 1.4rem;
-    font-weight: bold;
-    display: flex; align-items: center; justify-content: center;
-}
-
-.ver-mas { text-align: right; margin-top: 1.5rem; }
-.ver-mas a, .volver { color: #2e7d32; font-weight: bold; text-decoration: none; }
-.ver-mas a:hover, .volver:hover { text-decoration: underline; }
-.volver { display: inline-block; margin-bottom: 1rem; }
-
-/* ===== Tablas ===== */
-.tabla-wrapper { overflow-x: auto; margin-top: 1.5rem; }
-table { width: 100%; border-collapse: collapse; }
-th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #eee; white-space: nowrap; }
-th { background-color: #1e3a5f; color: #fff; }
-tbody tr:hover {     background-color: #fff; }
-
-.btn {
-    display: inline-block;
-    padding: 5px 14px;
-    background-color: #1e3a5f;
-    color: #fff;
-    border-radius: 5px;
-    text-decoration: none;
-    transition: background-color .3s;
-}
-.btn:hover {     background-color: #2c5282; }
-
-/* ===== Ficha de detalle ===== */
-.ficha {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-    gap: 15px;
-    margin-top: 1.5rem;
-}
-.ficha div {     background-color: #f9fafb; border-radius: 8px; padding: 12px 15px; }
-.ficha strong { display: block; font-size: .8rem; color: #888; text-transform: uppercase; margin-bottom: 3px; }
-
-/* ===== Paginación ===== */
-.pagination-container { text-align: center; margin: 2rem 0 1rem; }
-.pagination-container ul { list-style: none; padding: 0; display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 5px; }
-.pagination-container li { display: inline; }
-.pagination-container a {
-    text-decoration: none;
-    padding: 8px 15px;
-    border: 1px solid #ccc;
-    color: #1e3a5f;
-    border-radius: 5px;
-    transition: background-color .3s, border-color .3s;
-}
-.pagination-container a:hover { background-color: #f0f0f0; border-color: #aaa; }
-.pagination-container li.active a { background-color: #1e3a5f; color: #fff; border-color: #1e3a5f; }
-.pagination-container li.disabled a { color: #aaa; pointer-events: none;     background-color: #fff; }
-
-/* ===== Footer fijo (desafío del apunte) ===== */
-footer {
-    position: fixed;
-    bottom: 0; left: 0;
-    width: 100%;
-    background-color: #1e3a5f;
-    color: #fff;
-    text-align: center;
-    padding: 1rem 0;
-    box-shadow: 0 -4px 6px rgba(0, 0, 0, 0.1);
-}
-
-/* ===== Responsive ===== */
-@media (max-width: 600px) {
-    .container { margin: 1rem; padding: 18px; }
-    h1 { font-size: 1.7rem; }
-    .logo { font-size: 1.6rem; }
-}
-
-/* Mensajes, formularios y botones de acción */
-.mensaje { padding: 10px 14px; border-radius: 8px; margin: 1rem 0; }
-.mensaje.exito { background-color: #e8f5e9; color: #2e7d32; }
-.mensaje.error { background-color: #fdecea; color: #c62828; }
-.mensaje.info { background-color: #e8f0fe; color: #1a4f8b; }
-
-.formulario { max-width: 420px; margin-top: 1.5rem; }
-.formulario label { display: block; font-weight: bold; margin-bottom: 4px; }
-/* Todos los campos de texto (también los que no declaran type, y email/password/date), menos los checkboxes */
-.formulario input:not([type="checkbox"]):not([type="radio"]),
-.formulario select {
-    width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box;
-}
-.error-campo { color: #c62828; font-size: .9rem; margin: 4px 0 0; }
-
-.acciones { display: flex; gap: 10px; align-items: center; }
-.acciones form { margin: 0; }
-button.btn { border: 0; cursor: pointer; font: inherit; }
-
-/* Sesión en el header: email del usuario y botón para cerrar sesión */
-.sesion { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; margin-top: .8rem; }
-.sesion-usuario { font-size: .9rem; opacity: .85; }
-.sesion form { margin: 0; }
-/* Los dos botones de la sesión iguales: el link no toma el estilo de los links del menú (negrita, padding) */
-.sesion .btn { font-weight: normal; font-size: .9rem; padding: 5px 14px; }
-.btn-secundario { background-color: transparent; border: 1px solid #fff !important; }
-.btn-secundario:hover { background-color: #2c5282; }
-
-/* Login: una tarjeta angosta y centrada */
-.container.login { max-width: 460px; }
-.container.login .formulario { max-width: none; }
-.btn-peligro { background-color: #c62828; }
-.btn-peligro:hover { background-color: #8e0000; }
-
-/* Separación entre los campos de un formulario con varios datos */
-.formulario .campo { margin-bottom: 1rem; }
-
-/* Datos que se muestran en el formulario pero no se pueden editar (ej.: ciclo lectivo) */
-.formulario .etiqueta { display: block; font-weight: bold; margin-bottom: 4px; }
-.dato-fijo { margin: 0; padding: 10px; background-color: #f0f4f8; border-radius: 6px; }
-.ayuda { color: #777; }
-
-/* Checkboxes del plan de materias: grilla que se acomoda sola al ancho (responsive) */
-.formulario fieldset { border: 1px solid #ccc; border-radius: 6px; padding: 10px 14px; }
-.formulario legend { font-weight: bold; padding: 0 4px; }
-.opciones-check { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 6px 12px; }
-.opciones-check div { display: flex; align-items: center; gap: 6px; }
-.formulario .opciones-check label { display: inline; font-weight: normal; margin: 0; }
-
-/* Plan de materias en el detalle del curso */
-.lista-materias { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; }
-.lista-materias li { background-color: #f0f4f8; color: #1e3a5f; border-radius: 999px; padding: 4px 12px; }
-
-/* Buscador del listado de alumnos: campo y botón en fila, que bajan a dos líneas en el celular */
-.buscador { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 1rem 0; }
-.buscador input[type="search"] { flex: 1 1 220px; min-width: 0; padding: 10px; border: 1px solid #ccc; border-radius: 6px; font: inherit; }
+.saltar:focus { top: .75rem; }
 
 /* Texto solo para lectores de pantalla (accesibilidad): no se ve, pero describe el campo */
 .visualmente-oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ===== Estructura de la página =====
+   El header deja sus elementos (sidebar, topbar) como hijos directos del <body>, junto con <main> y <footer>.
+   - Con sidebar (administrador): grilla de 2 columnas, menú a la izquierda y todo lo demás a la derecha.
+   - Sin sidebar (alumno y login): columna simple, de arriba hacia abajo. */
+body:has(> .sidebar) {
+    display: grid;
+    grid-template-columns: var(--ancho-nav) minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+        "menu barra"
+        "menu contenido"
+        "menu pie";
+}
+
+/* ===== Menú lateral (administrador) ===== */
+.sidebar {
+    grid-area: menu;
+    position: sticky; top: 0;
+    align-self: start;
+    height: 100vh;
+    overflow-y: auto;
+    padding: 1.25rem 1rem;
+    background-color: var(--nav);
+    color: var(--nav-texto);
+}
+.sidebar-logo { display: block; padding: 0 .25rem 1.25rem; border-bottom: 1px solid rgba(255, 255, 255, .1); }
+.sidebar-logo img { display: block; width: 100%; max-width: 200px; height: auto; margin: 0 auto; }
+
+.nav-titulo {
+    margin: 1.5rem .75rem .5rem;
+    font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+    color: #93b5a2;
+}
+.sidebar ul { list-style: none; margin: 0; padding: 0; }
+.sidebar li + li { margin-top: 2px; }
+.sidebar a {
+    display: block;
+    padding: .6rem .75rem;
+    border-radius: 8px;
+    border-left: 3px solid transparent;
+    color: var(--nav-texto);
+    text-decoration: none;
+    font-weight: 500;
+    transition: background-color .15s, color .15s;
+}
+.sidebar a:hover { background-color: var(--nav-hover); color: #fff; }
+.sidebar a.activo { background-color: var(--nav-hover); color: #fff; border-left-color: #f5c518; font-weight: 700; }
+
+/* ===== Barra superior ===== */
+.topbar {
+    grid-area: barra;
+    display: flex; align-items: center; gap: 1rem;
+    padding: .65rem 1.5rem;
+    background-color: var(--superficie);
+    border-bottom: 1px solid var(--borde);
+}
+.topbar-titulo { font-weight: 600; color: var(--suave); }
+.topbar .usuario-menu { margin-left: auto; }
+
+/* Variante del alumno: barra oscura con logo y su único link */
+.topbar.oscura { background-color: var(--nav); color: #fff; border-bottom: 0; }
+.topbar-logo img { display: block; height: 3.2rem; width: auto; }
+.topbar-nav { display: flex; gap: .5rem; margin-left: 1rem; }
+.topbar-nav a {
+    color: var(--nav-texto); text-decoration: none; font-weight: 600;
+    padding: .45rem .8rem; border-radius: 8px; border-bottom: 2px solid transparent;
+}
+.topbar-nav a:hover { background-color: var(--nav-hover); color: #fff; }
+.topbar-nav a.activo { color: #fff; background-color: var(--nav-hover); border-bottom-color: #f5c518; }
+
+/* Variante sin sesión: solo el logo, centrado */
+.topbar.publica { justify-content: center; background-color: var(--nav); border-bottom: 0; padding: 1rem; }
+.topbar.publica .topbar-logo img { height: 5.5rem; }
+
+/* ===== Menú del usuario (details/summary: abre y cierra sin JavaScript) ===== */
+.usuario-menu { position: relative; }
+.usuario-menu summary {
+    display: flex; align-items: center; gap: .6rem;
+    list-style: none; cursor: pointer;
+    padding: .3rem .6rem .3rem .3rem; border-radius: 999px;
+    border: 1px solid transparent;
+}
+.usuario-menu summary::-webkit-details-marker { display: none; }
+.usuario-menu summary:hover { background-color: rgba(120, 150, 133, .18); }
+.usuario-menu[open] summary { border-color: var(--borde); }
+.topbar.oscura .usuario-menu[open] summary { border-color: rgba(255, 255, 255, .3); }
+.usuario-menu summary::after {
+    content: ""; width: .45rem; height: .45rem;
+    border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+    transform: rotate(45deg) translateY(-2px);
+}
+.avatar-mini {
+    width: 2rem; height: 2rem; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background-color: var(--primario); color: #fff; font-weight: 700; font-size: .9rem;
+}
+.usuario-email { font-size: .9rem; max-width: 16rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.usuario-panel {
+    position: absolute; right: 0; top: calc(100% + .4rem); z-index: 30;
+    min-width: 15rem;
+    padding: .5rem;
+    background-color: var(--superficie); color: var(--texto);
+    border: 1px solid var(--borde); border-radius: var(--radio);
+    box-shadow: 0 10px 30px rgba(14, 42, 29, .18);
+}
+.usuario-rol { margin: .4rem .6rem 0; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--suave); }
+.usuario-correo { margin: 0 .6rem .5rem; padding-bottom: .5rem; border-bottom: 1px solid var(--borde); font-size: .9rem; overflow-wrap: anywhere; }
+.usuario-panel form { margin: 0; }
+.usuario-link {
+    display: block; width: 100%;
+    padding: .55rem .6rem; border: 0; border-radius: 8px;
+    background: none; text-align: left; font: inherit; font-size: .95rem;
+    color: var(--texto); text-decoration: none; cursor: pointer;
+}
+.usuario-link:hover { background-color: var(--bg); }
+.usuario-salir { color: var(--peligro); font-weight: 600; }
+
+/* ===== Contenido principal ===== */
+main.container {
+    grid-area: contenido;
+    align-self: start;
+    width: calc(100% - 3rem);
+    max-width: 1100px;
+    margin: 1.75rem auto;
+    padding: 2rem;
+    background-color: var(--superficie);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+}
+
+.encabezado-listado { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1rem; }
+.encabezado-listado h1 { margin: 0; }
+
+.volver {
+    display: inline-block; margin-bottom: 1rem;
+    color: var(--suave); font-weight: 600; text-decoration: none;
+}
+.volver:hover { color: var(--primario); text-decoration: underline; }
+
+/* ===== Inicio ===== */
+.accesos { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem; margin-top: 1.25rem; }
+.acceso {
+    display: block; padding: 1.1rem 1.2rem;
+    background-color: var(--primario-claro);
+    border: 1px solid #c3dfcf; border-radius: var(--radio);
+    text-decoration: none; color: var(--texto);
+    transition: transform .15s, box-shadow .15s;
+}
+.acceso strong { display: block; font-size: 1.05rem; color: var(--primario-osc); }
+.acceso span { font-size: .9rem; color: var(--suave); }
+.acceso:hover { transform: translateY(-2px); box-shadow: var(--sombra); }
+
+/* Tarjetas de alumnos */
+.alumnos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; margin-top: 1.25rem; }
+.alumno-card {
+    display: flex; flex-direction: column; align-items: center;
+    padding: 1.25rem 1rem;
+    background-color: var(--superficie);
+    border: 1px solid var(--borde); border-radius: var(--radio);
+    text-align: center; text-decoration: none; color: inherit;
+    transition: transform .15s, box-shadow .15s, border-color .15s;
+}
+.alumno-card:hover { transform: translateY(-3px); box-shadow: var(--sombra); border-color: #b3cfbf; }
+.alumno-card h3 { margin: .75rem 0 .15rem; font-size: 1.05rem; color: var(--texto); }
+.alumno-card p { margin: 0; color: var(--suave); }
+.alumno-card small { color: var(--suave); }
+
+.avatar {
+    width: 56px; height: 56px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background-color: var(--primario); color: #fff; font-size: 1.2rem; font-weight: 700;
+}
+
+.ver-mas { text-align: right; margin-top: 1.25rem; }
+.ver-mas a { color: var(--primario); font-weight: 600; text-decoration: none; }
+.ver-mas a:hover { text-decoration: underline; }
+
+/* ===== Tablas ===== */
+.tabla-wrapper { overflow-x: auto; margin-top: 1.25rem; border: 1px solid var(--borde); border-radius: var(--radio); }
+table { width: 100%; border-collapse: collapse; background-color: var(--superficie); }
+th, td { padding: .75rem 1rem; text-align: left; white-space: nowrap; }
+th {
+    background-color: #ecf3ee; color: var(--suave);
+    font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+    border-bottom: 1px solid var(--borde);
+}
+td { border-bottom: 1px solid #ebf1ed; }
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:hover { background-color: #f4f9f6; }
+td.acciones { display: table-cell; }
+
+/* ===== Botones ===== */
+.btn {
+    display: inline-block;
+    padding: .5rem 1rem;
+    background-color: var(--primario); color: #fff;
+    border: 1px solid transparent; border-radius: 8px;
+    font-size: .95rem; font-weight: 600; line-height: 1.3; text-decoration: none;
+    transition: background-color .15s;
+}
+.btn:hover { background-color: var(--primario-osc); }
+button.btn { cursor: pointer; font-family: inherit; }
+.btn-secundario { background-color: transparent; color: var(--texto); border-color: var(--borde); }
+.btn-secundario:hover { background-color: var(--bg); }
+.btn-peligro { background-color: var(--peligro); }
+.btn-peligro:hover { background-color: var(--peligro-osc); }
+
+/* ===== Ficha de detalle ===== */
+.ficha { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .75rem; margin-top: 1.25rem; }
+.ficha div { background-color: var(--bg); border: 1px solid var(--borde); border-radius: 10px; padding: .75rem 1rem; }
+.ficha strong { display: block; font-size: .72rem; letter-spacing: .06em; color: var(--suave); text-transform: uppercase; margin-bottom: .15rem; }
+
+/* Plan de materias en el detalle del curso */
+.lista-materias { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; padding: 0; margin: 0; }
+.lista-materias li { background-color: var(--primario-claro); color: var(--primario-osc); border-radius: 999px; padding: .25rem .8rem; font-weight: 500; }
+
+/* ===== Paginación ===== */
+.pagination-container { text-align: center; margin: 1.75rem 0 .5rem; }
+.pagination-container ul { list-style: none; padding: 0; margin: 0; display: inline-flex; flex-wrap: wrap; justify-content: center; gap: .35rem; }
+.pagination-container a {
+    display: block; padding: .45rem .85rem;
+    border: 1px solid var(--borde); border-radius: 8px;
+    color: var(--texto); text-decoration: none; background-color: var(--superficie);
+    transition: background-color .15s, border-color .15s;
+}
+.pagination-container a:hover { background-color: var(--bg); border-color: #b3cfbf; }
+.pagination-container li.active a { background-color: var(--primario); border-color: var(--primario); color: #fff; font-weight: 700; }
+.pagination-container li.disabled a { color: #86928b; pointer-events: none; background-color: var(--bg); }
+
+/* ===== Mensajes ===== */
+.mensaje { padding: .7rem 1rem; border-radius: 8px; margin: 0 0 1rem; border-left: 4px solid; }
+.mensaje.exito { background-color: #e7f6ee; color: #11583a; border-color: var(--exito); }
+.mensaje.error { background-color: #fdecea; color: #8a1a11; border-color: var(--peligro); }
+.mensaje.info  { background-color: #eef1f3; color: #33423b; border-color: #7d8f86; }
+
+/* ===== Formularios ===== */
+.formulario { max-width: 520px; margin-top: 1.25rem; }
+.formulario label { display: block; font-weight: 600; margin-bottom: .3rem; }
+/* Todos los campos de texto (también los que no declaran type, y email/password/date), menos los checkboxes */
+.formulario input:not([type="checkbox"]):not([type="radio"]),
+.formulario select {
+    width: 100%; padding: .6rem .75rem;
+    border: 1px solid #b3c2b9; border-radius: 8px; background-color: #fff;
+    font: inherit; color: var(--texto);
+}
+.formulario input:focus, .formulario select:focus, .buscador input[type="search"]:focus {
+    border-color: var(--primario); outline: 3px solid rgba(30, 107, 69, .28); outline-offset: 0;
+}
+.formulario .campo { margin-bottom: 1.1rem; }
+.error-campo { color: var(--peligro); font-size: .9rem; margin: .3rem 0 0; }
+.ayuda { color: var(--suave); font-size: .92rem; }
+
+.acciones { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin-top: .5rem; }
+.acciones form { margin: 0; }
+
+/* Datos que se muestran en el formulario pero no se pueden editar (ej.: ciclo lectivo) */
+.formulario .etiqueta { display: block; font-weight: 600; margin-bottom: .3rem; }
+.dato-fijo { margin: 0; padding: .6rem .75rem; background-color: var(--bg); border: 1px solid var(--borde); border-radius: 8px; }
+
+/* Checkboxes del plan de materias: grilla que se acomoda sola al ancho (responsive) */
+.formulario fieldset { border: 1px solid var(--borde); border-radius: 10px; padding: .75rem 1rem; }
+.formulario legend { font-weight: 600; padding: 0 .3rem; }
+.opciones-check { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: .4rem .75rem; }
+.opciones-check div { display: flex; align-items: center; gap: .4rem; }
+.formulario .opciones-check label { display: inline; font-weight: 400; margin: 0; }
+
+/* Buscador del listado de alumnos: campo y botón en fila, que bajan a dos líneas en el celular */
+.buscador { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: 1rem 0; }
+.buscador input[type="search"] { flex: 1 1 220px; min-width: 0; padding: .6rem .75rem; border: 1px solid #b3c2b9; border-radius: 8px; font: inherit; }
+
+/* ===== Login: tarjeta angosta sobre fondo oscuro ===== */
+body:has(main.login) { background-color: var(--nav); }
+main.container.login { max-width: 440px; margin-top: 1rem; }
+main.container.login .formulario { max-width: none; }
+body:has(main.login) footer { color: var(--nav-texto); }
+
+/* ===== Pie de página (abajo del contenido, ya no fijo sobre él) ===== */
+footer {
+    grid-area: pie;
+    margin-top: auto;
+    padding: 1.25rem 1rem;
+    text-align: center;
+    font-size: .85rem;
+    color: var(--suave);
+}
+
+/* ===== Responsive ===== */
+
+/* Hamburguesa y fondo del menú: solo existen en pantallas chicas */
+.menu-toggle { position: absolute; opacity: 0; pointer-events: none; }
+.hamb-btn, .menu-fondo { display: none; }
+
+@media (max-width: 900px) {
+    /* El menú lateral pasa a ser un panel que se desliza desde la izquierda */
+    body:has(> .sidebar) { display: flex; flex-direction: column; }
+    .sidebar {
+        position: fixed; z-index: 50; left: 0; top: 0; bottom: 0;
+        width: min(var(--ancho-nav), 82vw);
+        transform: translateX(-100%);
+        transition: transform .2s ease;
+    }
+    .menu-toggle:checked ~ .sidebar { transform: none; box-shadow: 8px 0 30px rgba(0, 0, 0, .3); }
+    .menu-toggle:checked ~ .menu-fondo { display: block; position: fixed; inset: 0; z-index: 40; background-color: rgba(6, 22, 14, .55); }
+    .menu-toggle:focus-visible ~ .topbar .hamb-btn { outline: 3px solid #f5b700; outline-offset: 2px; }
+
+    .hamb-btn {
+        display: flex; align-items: center; justify-content: center;
+        width: 2.5rem; height: 2.5rem; border-radius: 8px; cursor: pointer;
+    }
+    .hamb-btn:hover { background-color: var(--bg); }
+    /* Las tres rayitas se dibujan con CSS: una barra y dos sombras */
+    .hamb, .hamb::before, .hamb::after { display: block; width: 1.4rem; height: 2px; background-color: var(--texto); border-radius: 2px; }
+    .hamb { position: relative; }
+    .hamb::before, .hamb::after { content: ""; position: absolute; left: 0; }
+    .hamb::before { top: -6px; }
+    .hamb::after { top: 6px; }
+
+    .topbar { padding: .5rem 1rem; }
+    main.container { width: calc(100% - 2rem); margin: 1rem auto; padding: 1.25rem; }
+}
+
+@media (max-width: 600px) {
+    h1 { font-size: 1.45rem; }
+    .topbar-titulo { display: none; }
+    .usuario-email { display: none; }
+    .usuario-menu summary { padding-right: .3rem; }
+    .topbar-logo img { height: 2.6rem; }
+    .topbar-nav { margin-left: 0; }
+    .topbar.publica .topbar-logo img { height: 4.5rem; }
+    .encabezado-listado .btn { width: 100%; text-align: center; }
+    .acciones .btn, .acciones button.btn { flex: 1 1 auto; text-align: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+}
