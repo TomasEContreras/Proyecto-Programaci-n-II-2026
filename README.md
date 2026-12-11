@@ -5,8 +5,8 @@ Segundo parcial de Programación II (INSPT). La propuesta completa está en [Pro
 
 ## Documentación
 
-- [Mapa del sitio](docs/Mapa%20del%20sitio.md): páginas, navegación y rutas.
-- [Casos de uso](docs/Casos%20de%20uso.md): diagrama UML, actores y permisos de cada rol.
+- [Mapa del sitio](docs/Mapa%20del%20sitio.png): páginas, navegación y rutas.
+- [Casos de uso](docs/Casos%20de%20uso.png): diagrama UML, actores y permisos de cada rol.
 - Diagrama Entidad-Relación: [modelo conceptual](bbd/DER.drawio.png) y [modelo físico](bbd/EER.svg) de la base.
 
 ## Tecnologías
@@ -37,7 +37,7 @@ Segundo parcial de Programación II (INSPT). La propuesta completa está en [Pro
    ./mvnw spring-boot:run
    ```
 
-   y abrir <http://localhost:8080>. Sin sesión iniciada, la aplicación pide el login.
+   y abrir <http://localhost:8080>. Sin sesión iniciada se ve la portada pública, con el botón "Iniciar sesión" arriba a la derecha que lleva al login.
 
 ## Usuarios y permisos
 
@@ -48,7 +48,7 @@ Segundo parcial de Programación II (INSPT). La propuesta completa está en [Pro
 
 Los dos roles pueden cambiar su propia contraseña desde el menú ("Cambiar contraseña").
 
-Las contraseñas se guardan hasheadas con BCrypt. La sesión y los permisos los maneja Spring Security (`config/SeguridadConfig.java`). Si un alumno intenta entrar a la gestión, ve el error 403 "No tenés permiso".
+Las contraseñas se guardan hasheadas con BCrypt. La sesión y los permisos los maneja Spring Security (`config/SeguridadConfig.java`). Si un alumno intenta entrar a la gestión, ve el error 403 "Acceso prohibido" (las páginas de error son simples, sin imágenes).
 
 ## Tests
 
