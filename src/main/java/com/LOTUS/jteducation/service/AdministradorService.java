@@ -19,7 +19,8 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 @RequiredArgsConstructor
 public class AdministradorService {
-
+    
+    
     private static final String MSJ_EMAIL_REPETIDO = "Ya existe una cuenta con ese email.";
 
     private final UsuarioRepository usuarioRepository;

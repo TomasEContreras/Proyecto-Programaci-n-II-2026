@@ -1,7 +1,7 @@
 <!-- Cabecera y navegación. Se usa igual que antes: <header th:replace="fragments/header :: header-nav"></header>
      Como el fragmento es un th:block, no deja ningún <header> envolviendo: sus elementos (menú lateral y barra
      superior) quedan como hijos directos del <body> y el CSS los acomoda con una grilla.
-     Hay tres variantes: administrador (menú lateral), alumno (barra superior) y sin sesión (solo el logo).
+     Hay tres variantes: administrador (menú lateral), alumno (barra superior sin links) y sin sesión (logo y botón para iniciar sesión).
      Ocultar links es comodidad: los permisos reales los controla SeguridadConfig. -->
 <th:block th:fragment="header-nav">
     <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -41,19 +41,19 @@
         </header>
     </th:block>
 
-    <!-- ===== Alumno: barra superior oscura con su único link ===== -->
+    <!-- ===== Alumno: barra superior oscura, solo con el logo (lleva a su ficha) y el menú de usuario.
+         No hay link "Mi ficha": es la única página del alumno. ===== -->
     <header class="topbar oscura" th:if="${emailUsuario != null and not esAdmin}">
         <a class="topbar-logo" th:href="@{/mi-ficha}"><img th:src="@{/images/logo.png}" alt="JTEducation"></a>
-        <nav class="topbar-nav" aria-label="Navegación principal">
-            <a th:href="@{/mi-ficha}" th:classappend="${#strings.startsWith(rutaActual, '/mi-ficha')} ? 'activo'"
-               th:aria-current="${#strings.startsWith(rutaActual, '/mi-ficha')} ? 'page'">Mi ficha</a>
-        </nav>
         <th:block th:replace="~{fragments/header :: usuario-menu}"></th:block>
     </header>
 
-    <!-- ===== Sin sesión (login): solo el logo ===== -->
-    <header class="topbar publica" th:if="${emailUsuario == null}">
+    <!-- ===== Sin sesión: logo a la izquierda y botón "Iniciar sesión" a la derecha.
+         En la propia página de login el botón sobra: ahí queda solo el logo, centrado. ===== -->
+    <header class="topbar publica" th:if="${emailUsuario == null}"
+            th:classappend="${rutaActual == '/login'} ? 'solo-logo'">
         <a class="topbar-logo" th:href="@{/}"><img th:src="@{/images/logo.png}" alt="JTEducation"></a>
+        <a class="btn-sesion" th:href="@{/login}" th:unless="${rutaActual == '/login'}">Iniciar sesión</a>
     </header>
 </th:block>
 

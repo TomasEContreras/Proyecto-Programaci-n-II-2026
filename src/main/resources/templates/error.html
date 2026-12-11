@@ -11,31 +11,14 @@
     <header th:replace="fragments/header :: header-nav"></header>
 
     <!-- Esta misma plantilla la usan nuestros @ExceptionHandler y también Spring Boot para los errores
-         que no controlamos (por ejemplo, una URL que no existe). -->
+         que no controlamos (por ejemplo, una URL que no existe). Todos los errores se ven igual:
+         código, título y mensaje, sin imágenes. Si el @ExceptionHandler mandó título o mensaje se usan;
+         si no (403, 404 y el resto), se muestra uno por defecto según el código. -->
     <main id="contenido" class="container">
-
-        <!-- Error 404: la señora diciendo el mensaje -->
-        <div th:if="${status == 404}">
-            <div class="error-404">
-                <img class="error-404-img" th:src="@{/images/error-404-senora.png}"
-                     alt="Señora con gafas rojas levantando un dedo en señal de advertencia">
-                <p class="error-404-texto">
-                    <span>Error 404.</span>
-                    <span th:text="${mensaje} ?: 'Esa página no existe. Volvé al inicio e intentalo de nuevo.'">Esa página no existe.</span>
-                </p>
-            </div>
-            <div class="error-404-volver">
-                <a class="btn" th:href="@{/}">Volver al inicio</a>
-            </div>
-        </div>
-
-        <!-- Cualquier otro error: caja simple -->
-        <div class="error-box" th:unless="${status == 404}">
+        <div class="error-box">
             <p class="error-codigo" th:text="${status}">500</p>
-            <!-- 403: Spring Security bloqueó la página porque el rol del usuario no tiene permiso -->
-            <h1 th:text="${status == 403} ? 'No tenés permiso' : (${titulo} ?: 'Ocurrió un error')">Error</h1>
-            <p class="subtitulo" th:text="${status == 403} ? 'Tu usuario no puede ver esta página.'
-                    : (${mensaje} ?: 'No pudimos completar lo que pediste. Volvé a intentarlo más tarde.')">Mensaje</p>
+            <h1 th:text="${titulo} ?: (${status == 403} ? 'Acceso prohibido' : (${status == 404} ? 'Página no encontrada' : 'Ocurrió un error'))">Error</h1>
+            <p class="subtitulo" th:text="${mensaje} ?: (${status == 403} ? 'Tu usuario no puede ver esta página.' : (${status == 404} ? 'Esa página no existe. Volvé al inicio e intentalo de nuevo.' : 'No pudimos completar lo que pediste. Volvé a intentarlo más tarde.'))">Mensaje</p>
             <a class="btn" th:href="@{/}">Volver al inicio</a>
         </div>
     </main>

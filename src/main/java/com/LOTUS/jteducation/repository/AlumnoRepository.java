@@ -31,4 +31,16 @@ public interface AlumnoRepository extends JpaRepository<Alumno, Long> {
 
     // "curso.idCurso": navega la relación y filtra por el id del curso
     List<Alumno> findByCurso_IdCurso(Long idCurso, Sort orden);
+
+    // Cantidad de alumnos de cada curso (GROUP BY). Lo usa el gráfico de la página de inicio.
+    // Los alias (AS idCurso, AS cantidad) tienen que coincidir con los getters de CursoCantidad.
+    @Query("SELECT a.curso.idCurso AS idCurso, COUNT(a) AS cantidad FROM Alumno a GROUP BY a.curso.idCurso")
+    List<CursoCantidad> contarPorCurso();
+
+    // Una fila del resultado de contarPorCurso: Spring Data la completa a partir de los alias de la consulta
+    interface CursoCantidad {
+        Long getIdCurso();
+
+        Long getCantidad();
+    }
 }

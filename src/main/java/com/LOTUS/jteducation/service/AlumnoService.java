@@ -17,7 +17,6 @@ import java.util.Locale;
 import lombok.RequiredArgsConstructor;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -36,12 +35,6 @@ public class AlumnoService {
     private final AlumnoMateriaRepository alumnoMateriaRepository;
     // Inyectado (ver SeguridadConfig): se depende de la interfaz y no se crea con new
     private final PasswordEncoder passwordEncoder;
-
-    // Los últimos inscriptos primero (el id más alto es el más reciente). Lo usa la página de inicio.
-    @Transactional(readOnly = true)
-    public Page<Alumno> obtenerAlumnos(int page, int size) {
-        return alumnoRepository.findAll(PageRequest.of(page, size, Sort.by("idAlumno").descending()));
-    }
 
     // Listado con buscador: sin texto devuelve todos; con texto, los que lo tengan en apellido, nombre o DNI
     @Transactional(readOnly = true)

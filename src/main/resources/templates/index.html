@@ -12,33 +12,38 @@
     <main id="contenido" class="container">
         <!-- Mensaje flash: por ejemplo, después de cambiar la contraseña -->
         <p th:if="${mensajeExito}" class="mensaje exito" th:text="${mensajeExito}"></p>
-        <h1>¡Bienvenido a JTEducation!</h1>
-        <p class="subtitulo">Sistema de gestión académica para escuelas secundarias</p>
+        <h1 class="visualmente-oculto">Inicio</h1>
 
-        <!-- Accesos rápidos: solo para el administrador (el alumno no llega a esta página) -->
-        <nav class="accesos" th:if="${esAdmin}" aria-label="Accesos rápidos">
-            <a class="acceso" th:href="@{/alumnos}"><strong>Alumnos</strong><span>Ver, buscar y cargar notas</span></a>
-            <a class="acceso" th:href="@{/cursos}"><strong>Cursos</strong><span>Divisiones y plan de materias</span></a>
-            <a class="acceso" th:href="@{/materias}"><strong>Materias</strong><span>Alta y edición</span></a>
-            <a class="acceso" th:href="@{/administradores}"><strong>Administradores</strong><span>Cuentas con acceso total</span></a>
-        </nav>
+        <!-- Totales: los links de gestión ya están en el menú lateral -->
+        <section class="totales" aria-label="Totales del sistema">
+            <div class="total">
+                <span class="total-numero" th:text="${resumen.totalAlumnos()}">0</span>
+                <span class="total-nombre">Alumnos</span>
+            </div>
+            <div class="total">
+                <span class="total-numero" th:text="${resumen.totalCursos()}">0</span>
+                <span class="total-nombre">Cursos</span>
+            </div>
+            <div class="total">
+                <span class="total-numero" th:text="${resumen.totalMaterias()}">0</span>
+                <span class="total-nombre">Materias</span>
+            </div>
+        </section>
 
-        <h2>Últimos alumnos inscriptos</h2>
+        <!-- Gráfico de barras hecho solo con CSS: el ancho de cada barra viene calculado en porcentaje desde el servicio -->
+        <h2>Alumnos por curso<span class="grafico-ciclo" th:if="${resumen.cicloLectivo() > 0}" th:text="' · Ciclo lectivo ' + ${resumen.cicloLectivo()}"></span></h2>
 
-        <p th:if="${#lists.isEmpty(alumnos)}" class="vacio">Todavía no hay alumnos cargados.</p>
+        <p th:if="${#lists.isEmpty(resumen.barras())}" class="vacio">Todavía no hay cursos cargados.</p>
 
-        <div class="alumnos-grid">
-            <a th:each="alumno : ${alumnos}" th:href="@{/alumnos/{id}(id=${alumno.idAlumno})}" class="alumno-card">
-                <div class="avatar" th:text="${#strings.substring(alumno.nombre, 0, 1) + #strings.substring(alumno.apellido, 0, 1)}">AB</div>
-                <h3 th:text="${alumno.apellido + ', ' + alumno.nombre}">Apellido, Nombre</h3>
-                <p th:text="${alumno.curso.anio + '° ' + alumno.curso.division}">4° A</p>
-                <small th:text="'DNI ' + ${alumno.dni}">DNI 00000000</small>
-            </a>
-        </div>
-
-        <div class="ver-mas">
-            <a th:href="@{/alumnos}">Ver todos los alumnos...</a>
-        </div>
+        <ul class="grafico" th:unless="${#lists.isEmpty(resumen.barras())}">
+            <li th:each="barra : ${resumen.barras()}">
+                <span class="grafico-curso" th:text="${barra.curso()}">1° A</span>
+                <span class="grafico-pista" aria-hidden="true">
+                    <span class="grafico-barra" th:style="'width: ' + ${barra.porcentaje()} + '%'"></span>
+                </span>
+                <span class="grafico-valor" th:text="${barra.alumnos()}">0</span>
+            </li>
+        </ul>
     </main>
 
     <footer th:replace="fragments/footer :: footer-main"></footer>

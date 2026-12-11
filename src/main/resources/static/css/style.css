@@ -127,20 +127,26 @@ body:has(> .sidebar) {
 .topbar-titulo { font-weight: 600; color: var(--suave); }
 .topbar .usuario-menu { margin-left: auto; }
 
-/* Variante del alumno: barra oscura con logo y su único link */
+/* Variante del alumno: barra oscura con el logo y el menú de usuario */
 .topbar.oscura { background-color: var(--nav); color: #fff; border-bottom: 0; }
 .topbar-logo img { display: block; height: 3.2rem; width: auto; }
-.topbar-nav { display: flex; gap: .5rem; margin-left: 1rem; }
-.topbar-nav a {
-    color: var(--nav-texto); text-decoration: none; font-weight: 600;
-    padding: .45rem .8rem; border-radius: 8px; border-bottom: 2px solid transparent;
-}
-.topbar-nav a:hover { background-color: var(--nav-hover); color: #fff; }
-.topbar-nav a.activo { color: #fff; background-color: var(--nav-hover); border-bottom-color: #f5c518; }
 
-/* Variante sin sesión: solo el logo, centrado */
-.topbar.publica { justify-content: center; background-color: var(--nav); border-bottom: 0; padding: 1rem; }
-.topbar.publica .topbar-logo img { height: 5.5rem; }
+/* Variante sin sesión: logo a la izquierda y botón "Iniciar sesión" a la derecha.
+   Con .solo-logo (página de login) queda únicamente el logo, centrado. */
+.topbar.publica { justify-content: space-between; background-color: var(--nav); border-bottom: 0; padding: .75rem 1.5rem; }
+.topbar.publica .topbar-logo img { height: 4rem; }
+.topbar.publica.solo-logo { justify-content: center; padding: 1rem; }
+.topbar.publica.solo-logo .topbar-logo img { height: 5.5rem; }
+
+.btn-sesion {
+    display: inline-block;
+    padding: .55rem 1.1rem;
+    background-color: #f5c518; color: var(--nav);
+    border-radius: 8px;
+    font-weight: 700; text-decoration: none; white-space: nowrap;
+    transition: background-color .15s;
+}
+.btn-sesion:hover { background-color: #ffd84d; }
 
 /* ===== Menú del usuario (details/summary: abre y cierra sin JavaScript) ===== */
 .usuario-menu { position: relative; }
@@ -209,43 +215,23 @@ main.container {
 }
 .volver:hover { color: var(--primario); text-decoration: underline; }
 
-/* ===== Inicio ===== */
-.accesos { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem; margin-top: 1.25rem; }
-.acceso {
-    display: block; padding: 1.1rem 1.2rem;
+/* ===== Inicio del administrador: totales y gráfico de barras (solo CSS) ===== */
+.totales { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1rem; margin-top: 1.25rem; }
+.total {
+    padding: 1.1rem 1.2rem;
     background-color: var(--primario-claro);
     border: 1px solid #c3dfcf; border-radius: var(--radio);
-    text-decoration: none; color: var(--texto);
-    transition: transform .15s, box-shadow .15s;
 }
-.acceso strong { display: block; font-size: 1.05rem; color: var(--primario-osc); }
-.acceso span { font-size: .9rem; color: var(--suave); }
-.acceso:hover { transform: translateY(-2px); box-shadow: var(--sombra); }
+.total-numero { display: block; font-size: 2.4rem; font-weight: 700; line-height: 1.1; color: var(--primario-osc); }
+.total-nombre { font-size: .95rem; font-weight: 600; color: var(--suave); }
 
-/* Tarjetas de alumnos */
-.alumnos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; margin-top: 1.25rem; }
-.alumno-card {
-    display: flex; flex-direction: column; align-items: center;
-    padding: 1.25rem 1rem;
-    background-color: var(--superficie);
-    border: 1px solid var(--borde); border-radius: var(--radio);
-    text-align: center; text-decoration: none; color: inherit;
-    transition: transform .15s, box-shadow .15s, border-color .15s;
-}
-.alumno-card:hover { transform: translateY(-3px); box-shadow: var(--sombra); border-color: #b3cfbf; }
-.alumno-card h3 { margin: .75rem 0 .15rem; font-size: 1.05rem; color: var(--texto); }
-.alumno-card p { margin: 0; color: var(--suave); }
-.alumno-card small { color: var(--suave); }
-
-.avatar {
-    width: 56px; height: 56px; border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    background-color: var(--primario); color: #fff; font-size: 1.2rem; font-weight: 700;
-}
-
-.ver-mas { text-align: right; margin-top: 1.25rem; }
-.ver-mas a { color: var(--primario); font-weight: 600; text-decoration: none; }
-.ver-mas a:hover { text-decoration: underline; }
+.grafico-ciclo { font-weight: 400; color: var(--suave); }
+.grafico { list-style: none; margin: 0; padding: 0; }
+.grafico li { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr) 2.5rem; align-items: center; gap: .75rem; padding: .35rem 0; }
+.grafico-curso { font-weight: 600; }
+.grafico-pista { display: block; height: 1.4rem; background-color: var(--bg); border: 1px solid var(--borde); border-radius: 999px; overflow: hidden; }
+.grafico-barra { display: block; height: 100%; background-color: var(--primario); border-radius: 999px; }
+.grafico-valor { font-weight: 700; text-align: right; }
 
 /* ===== Tablas ===== */
 .tabla-wrapper { overflow-x: auto; margin-top: 1.25rem; border: 1px solid var(--borde); border-radius: var(--radio); }
@@ -346,6 +332,32 @@ main.container.login { max-width: 440px; margin-top: 1rem; }
 main.container.login .formulario { max-width: none; }
 body:has(main.login) footer { color: var(--nav-texto); }
 
+/* ===== Portada pública: ilustración, un título corto y tres tarjetas ===== */
+main.portada { flex: 1; width: 100%; }
+.portada-franja { background: linear-gradient(180deg, var(--primario-claro), var(--bg)); }
+.portada-hero {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    align-items: center; gap: 2rem;
+    max-width: 1100px; margin: 0 auto; padding: 2.5rem 1.5rem;
+}
+.portada-hero h1 { font-size: 2.4rem; margin-bottom: .75rem; }
+.portada-hero .subtitulo { font-size: 1.2rem; margin-bottom: 1.5rem; }
+.portada-ilustracion img { display: block; width: 100%; height: auto; border-radius: var(--radio); box-shadow: var(--sombra); }
+
+.portada-descripcion { max-width: 34rem; margin: 0; color: var(--suave); line-height: 1.55; }
+.portada-seccion { max-width: 1100px; margin: 0 auto; padding: 1.5rem 1.5rem 2.5rem; }
+.portada-seccion h2 { text-align: center; margin: 0 0 1.25rem; }
+.portada-tarjetas { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; }
+.portada-tarjeta {
+    padding: 1.25rem; text-align: center;
+    background-color: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio);
+    box-shadow: var(--sombra);
+}
+.portada-tarjeta img { display: block; width: 88px; height: 88px; margin: 0 auto; transition: transform .2s; }
+.portada-tarjeta:hover img { transform: translateY(-4px); }
+.portada-tarjeta h3 { margin: .75rem 0 .25rem; font-size: 1.1rem; }
+.portada-tarjeta p { margin: 0; color: var(--suave); }
+
 /* ===== Pie de página (abajo del contenido, ya no fijo sobre él) ===== */
 footer {
     grid-area: pie;
@@ -389,6 +401,12 @@ footer {
 
     .topbar { padding: .5rem 1rem; }
     main.container { width: calc(100% - 2rem); margin: 1rem auto; padding: 1.25rem; }
+
+    /* Portada: la ilustración baja debajo del texto */
+    .portada-hero { grid-template-columns: 1fr; gap: 1.5rem; padding: 1.75rem 1rem; text-align: center; }
+    .portada-hero h1 { font-size: 1.9rem; }
+    .portada-seccion { padding: 1rem 1rem 1.75rem; }
+    .portada-descripcion { margin-left: auto; margin-right: auto; }
 }
 
 @media (max-width: 600px) {
@@ -397,8 +415,11 @@ footer {
     .usuario-email { display: none; }
     .usuario-menu summary { padding-right: .3rem; }
     .topbar-logo img { height: 2.6rem; }
-    .topbar-nav { margin-left: 0; }
-    .topbar.publica .topbar-logo img { height: 4.5rem; }
+    .topbar.publica { padding: .5rem 1rem; }
+    .topbar.publica .topbar-logo img { height: 3rem; }
+    .topbar.publica.solo-logo .topbar-logo img { height: 4.5rem; }
+    .btn-sesion { padding: .5rem .9rem; font-size: .95rem; }
+    .portada-hero h1 { font-size: 1.6rem; }
     .encabezado-listado .btn { width: 100%; text-align: center; }
     .acciones .btn, .acciones button.btn { flex: 1 1 auto; text-align: center; }
 }

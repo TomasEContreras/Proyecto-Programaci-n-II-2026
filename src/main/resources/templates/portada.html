@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JTEducation</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <!-- Sin sesión, el header muestra el logo y el botón "Iniciar sesión" arriba a la derecha -->
+    <header th:replace="fragments/header :: header-nav"></header>
+
+    <!-- Portada pública: la ve cualquier visitante antes de iniciar sesión (IndexController) -->
+    <main id="contenido" class="portada">
+        <section class="portada-franja">
+            <div class="portada-hero">
+                <div class="portada-texto">
+                    <h1>¡Bienvenidos a JTEducation!</h1>
+                    <p class="subtitulo">Tu escuela, en un solo lugar</p>
+                    <p class="portada-descripcion">JTEducation es el sistema de gestión académica de la escuela: reúne la información en un solo sitio para que consultarla y mantenerla al día sea simple.</p>
+                </div>
+                <div class="portada-ilustracion">
+                    <img th:src="@{/images/escuela.jpg}" alt="Ilustración en dibujo animado de una escuela con un chico parado frente a la entrada">
+                </div>
+            </div>
+        </section>
+
+        <section class="portada-seccion" aria-labelledby="titulo-ventajas">
+            <h2 id="titulo-ventajas">Pensado para toda la escuela</h2>
+            <div class="portada-tarjetas">
+                <article class="portada-tarjeta">
+                    <img th:src="@{/images/icono-dispositivos.svg}" alt="">
+                    <h3>Desde cualquier dispositivo</h3>
+                    <p>Se adapta a la computadora, la tablet y el celular</p>
+                </article>
+                <article class="portada-tarjeta">
+                    <img th:src="@{/images/icono-seguro.svg}" alt="">
+                    <h3>Acceso seguro</h3>
+                    <p>Ingresás con tu usuario y tu contraseña</p>
+                </article>
+                <article class="portada-tarjeta">
+                    <img th:src="@{/images/icono-roles.svg}" alt="">
+                    <h3>Cada uno ve lo suyo</h3>
+                    <p>Administradores y alumnos, cada uno con sus permisos</p>
+                </article>
+            </div>
+        </section>
+
+    </main>
+
+    <footer th:replace="fragments/footer :: footer-main"></footer>
+</body>
+</html>

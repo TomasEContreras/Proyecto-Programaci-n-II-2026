@@ -34,7 +34,9 @@ public class SeguridadConfig {
                 // Las reglas se evalúan en orden: de la más específica a la más general
                 .requestMatchers("/css/**", "/images/**", "/login", "/error").permitAll()
                 .requestMatchers("/mi-ficha").hasRole(Rol.ALUMNO.name())
-                .requestMatchers("/").authenticated() // El inicio redirige a cada uno a su página (IndexController)
+                // La raíz es pública: sin sesión muestra la portada y, con sesión, IndexController
+                // lleva a cada uno a su página (el alumno a su ficha y el administrador al inicio de gestión)
+                .requestMatchers("/").permitAll()
                 .requestMatchers("/cambiar-contrasena").authenticated() // Cada uno cambia la suya (los dos roles)
                 // Toda la gestión (alumnos, cursos, materias y notas) es solo para el administrador.
                 // hasRole("ADMIN") busca el permiso "ROLE_ADMIN" que le da UsuarioDetailsService.
@@ -57,7 +59,7 @@ public class SeguridadConfig {
     }
 
     // Spring Security responde 403 en dos casos distintos:
-    // - el usuario no tiene el rol necesario -> se muestra "No tenés permiso" (comportamiento normal);
+    // - el usuario no tiene el rol necesario -> se muestra el error 403 "Acceso prohibido" (comportamiento normal);
     // - el token CSRF no coincide: pasa si se envía un formulario que quedó abierto después de cerrar
     //   sesión (o de que la sesión venza). Ahí no es falta de permiso: se manda al login para entrar de nuevo.
     private AccessDeniedHandler manejarAccesoDenegado() {
